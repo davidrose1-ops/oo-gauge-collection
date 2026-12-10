@@ -1,0 +1,1181 @@
+
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101c2b">
+<meta name="description" content="Offline OO gauge model railway collection catalogue">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>OO Gauge Collection</title>
+
+<style>
+:root {
+  color-scheme: dark;
+  --bg:#101c2b;
+  --panel:#1b2b3e;
+  --panel2:#23364b;
+  --text:#f1f5f9;
+  --muted:#a5b4c5;
+  --accent:#d9a441;
+  --green:#48b58b;
+  --red:#e36d6d;
+  --border:#34475b;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:system-ui,-apple-system,sans-serif;
+  padding-bottom:calc(82px + env(safe-area-inset-bottom));
+}
+button,input,select,textarea {font:inherit}
+button {
+  cursor:pointer;min-height:44px;border:0;border-radius:10px;
+  padding:10px 14px;background:var(--accent);color:#17202b;
+  font-weight:700;
+}
+button.secondary {background:var(--panel2);color:var(--text);border:1px solid var(--border)}
+button.danger {background:#743b42;color:white}
+button.small {min-height:36px;padding:7px 10px;font-size:13px}
+button:disabled {opacity:.45}
+header {
+  position:sticky;top:0;z-index:5;
+  background:var(--bg);padding:12px 16px 10px;
+  border-bottom:1px solid var(--border);
+}
+.brand {font-size:20px;font-weight:800;letter-spacing:.3px}
+.brand span {color:var(--accent)}
+.subtitle {color:var(--muted);font-size:12px;margin-top:2px}
+.searchbar {display:flex;gap:8px;margin-top:12px}
+.searchbar input {flex:1;min-width:0}
+main {padding:16px;max-width:850px;margin:auto}
+input,select,textarea {
+  width:100%;min-height:46px;padding:11px 12px;
+  background:#142438;color:var(--text);
+  border:1px solid var(--border);border-radius:9px;
+}
+textarea {min-height:90px;resize:vertical}
+input:focus,select:focus,textarea:focus {
+  outline:2px solid var(--accent);outline-offset:1px;
+}
+label {display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.field {margin-bottom:14px}
+.section-title {
+  font-size:17px;font-weight:750;margin:22px 0 12px;
+}
+.summary {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:9px;margin-bottom:18px;
+}
+.stat {
+  background:var(--panel);padding:13px;border-radius:12px;
+  border:1px solid var(--border);min-width:0;
+}
+.stat small {display:block;color:var(--muted);font-size:11px}
+.stat strong {display:block;font-size:19px;margin-top:4px;overflow-wrap:anywhere}
+.toolbar {display:flex;gap:8px;align-items:center;margin-bottom:12px}
+.toolbar button {flex:1}
+.model-list {display:grid;gap:12px}
+.model-card {
+  display:grid;grid-template-columns:94px minmax(0,1fr);
+  gap:12px;background:var(--panel);border:1px solid var(--border);
+  border-radius:13px;padding:10px;min-width:0;
+}
+.thumb {
+  width:94px;height:94px;border-radius:9px;
+  background:var(--panel2);object-fit:cover;cursor:pointer;
+}
+.no-photo {
+  width:94px;height:94px;border-radius:9px;background:var(--panel2);
+  display:grid;place-items:center;color:var(--muted);font-size:28px;
+}
+.model-name {font-weight:750;font-size:15px;overflow-wrap:anywhere}
+.model-sub {font-size:12px;color:var(--muted);margin-top:4px}
+.model-tags {display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.tag {
+  background:var(--panel2);border-radius:6px;padding:4px 7px;
+  font-size:10px;color:#d8e2ec;
+}
+.model-bottom {
+  display:flex;align-items:center;justify-content:space-between;
+  gap:8px;margin-top:9px;font-size:12px;
+}
+.actions {display:flex;gap:5px;flex-wrap:wrap}
+.empty {
+  text-align:center;padding:45px 15px;color:var(--muted);
+  background:var(--panel);border-radius:12px;
+}
+.bottom-nav {
+  position:fixed;bottom:0;left:0;right:0;z-index:10;
+  display:grid;grid-template-columns:repeat(3,1fr);
+  background:#142438;border-top:1px solid var(--border);
+  padding:7px 8px calc(7px + env(safe-area-inset-bottom));
+}
+.bottom-nav button {
+  background:transparent;color:var(--muted);
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:3px;font-size:11px;
+  min-height:55px;padding:5px;
+}
+.bottom-nav button.active {color:var(--accent)}
+.bottom-nav .symbol {font-size:20px}
+.form-grid {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-grid .field {margin:0}
+.full {grid-column:1/-1}
+.form-buttons {display:flex;gap:9px;margin-top:20px}
+.form-buttons button {flex:1}
+.photo-preview {
+  width:100%;max-height:250px;object-fit:contain;
+  background:var(--panel);border-radius:10px;margin-top:8px;
+}
+.photo-buttons {display:flex;gap:8px;flex-wrap:wrap}
+.photo-buttons button {flex:1}
+.panel {
+  background:var(--panel);border:1px solid var(--border);
+  padding:15px;border-radius:12px;margin-bottom:14px;
+}
+.panel h3 {margin:0 0 12px;font-size:16px}
+.stat-line {
+  display:flex;justify-content:space-between;gap:10px;
+  border-bottom:1px solid var(--border);padding:10px 0;
+  font-size:14px;
+}
+.stat-line:last-child {border:0}
+.hidden {display:none!important}
+dialog {
+  background:var(--panel);color:var(--text);border:1px solid var(--border);
+  border-radius:18px 18px 0 0;width:100%;max-width:650px;
+  max-height:85dvh;position:fixed;bottom:0;top:auto;margin:0 auto;
+  padding:20px;overflow:auto;
+}
+dialog::backdrop {background:#000b}
+.filter-grid {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dialog-actions {display:flex;gap:8px;margin-top:18px}
+.dialog-actions button {flex:1}
+#photoDialog {
+  width:100%;height:100%;max-width:none;max-height:none;
+  top:0;bottom:0;border:0;border-radius:0;padding:12px;
+  background:#080e17;align-items:center;justify-content:center;
+}
+#photoDialog[open] {display:flex}
+#photoDialog img {max-width:100%;max-height:88dvh;object-fit:contain}
+#photoDialog button {position:absolute;top:15px;right:15px}
+.notice {color:var(--muted);font-size:12px;line-height:1.5}
+.toast {
+  position:fixed;bottom:95px;left:50%;transform:translateX(-50%);
+  z-index:30;background:#e8edf3;color:#17202b;
+  padding:11px 17px;border-radius:10px;font-size:13px;
+  box-shadow:0 5px 20px #0005;max-width:90%;text-align:center;
+}
+h1,h2,h3,p {margin-top:0}
+@media(min-width:600px) {
+  .summary {grid-template-columns:repeat(4,1fr)}
+  .model-card {grid-template-columns:115px minmax(0,1fr)}
+  .thumb,.no-photo {width:115px;height:105px}
+}
+@media(max-width:380px) {
+  .form-grid,.filter-grid {grid-template-columns:1fr}
+  .full {grid-column:auto}
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="brand">OO <span>Gauge</span> Collection</div>
+  <div class="subtitle">UK model railway catalogue · 1:76 scale</div>
+  <div class="searchbar" id="searchArea">
+    <input id="search" type="search" placeholder="Search number, class, name, notes..." aria-label="Search collection">
+    <button class="secondary" id="filterButton" aria-label="Filters">☷</button>
+  </div>
+</header>
+
+<main>
+  <section id="collectionPage">
+    <div class="summary">
+      <div class="stat"><small>Locomotives</small><strong id="sumLoco">0</strong></div>
+      <div class="stat"><small>Rolling stock</small><strong id="sumStock">0</strong></div>
+      <div class="stat"><small>Total spend</small><strong id="sumSpend">£0.00</strong></div>
+      <div class="stat"><small>Estimated value</small><strong id="sumValue">£0.00</strong></div>
+    </div>
+    <div class="toolbar">
+      <button class="secondary" id="sortButton">Sort: Newest</button>
+      <button id="addTop">＋ Add model</button>
+    </div>
+    <div id="collectionCount" class="notice"></div>
+    <div id="modelList" class="model-list"></div>
+  </section>
+
+  <section id="formPage" class="hidden">
+    <h2 id="formTitle">Add model</h2>
+    <form id="modelForm">
+      <div class="section-title">Model identification</div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="category">Category *</label>
+          <select id="category" required>
+            <option>Locomotive</option><option>Coach</option>
+            <option>Wagon</option><option>Multiple Unit</option>
+            <option>Departmental</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="manufacturer">Manufacturer *</label>
+          <select id="manufacturer" required>
+            <option>Hornby</option><option>Bachmann</option>
+            <option>Accurascale</option><option>Dapol</option>
+            <option>Heljan</option><option>Rapido</option>
+            <option>Cavalex</option><option>Revolution</option>
+            <option>Hattons</option><option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="catalogue">Catalogue / R-number</label>
+          <input id="catalogue" placeholder="e.g. R30123">
+        </div>
+        <div class="field">
+          <label for="classType">Class / type *</label>
+          <input id="classType" required placeholder="e.g. Class 37">
+        </div>
+        <div class="field">
+          <label for="runningNumber">Running number</label>
+          <input id="runningNumber" placeholder="e.g. 37025">
+        </div>
+        <div class="field">
+          <label for="modelName">Name</label>
+          <input id="modelName" placeholder="e.g. Inverness TMD">
+        </div>
+        <div class="field">
+          <label for="livery">Livery</label>
+          <input id="livery" placeholder="e.g. BR Blue">
+        </div>
+        <div class="field">
+          <label for="era">UK era</label>
+          <select id="era">
+            <option value="">Not specified</option>
+            <option value="1">Era 1 (1804–1875)</option>
+            <option value="2">Era 2 (1875–1922)</option>
+            <option value="3">Era 3 (1923–1947)</option>
+            <option value="4">Era 4 (1948–1956)</option>
+            <option value="5">Era 5 (1957–1966)</option>
+            <option value="6">Era 6 (1967–1971)</option>
+            <option value="7">Era 7 (1971–1982)</option>
+            <option value="8">Era 8 (1982–1996)</option>
+            <option value="9">Era 9 (1996–2007)</option>
+            <option value="10">Era 10 (2007–2016)</option>
+            <option value="11">Era 11 (2016 onwards)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="section-title">DCC and running</div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="dccStatus">DCC status *</label>
+          <select id="dccStatus" required>
+            <option>DC</option><option>DCC Ready</option>
+            <option>DCC Fitted</option><option>DCC Sound</option>
+          </select>
+        </div>
+        <div class="field" id="socketField">
+          <label for="socket">Decoder socket</label>
+          <select id="socket">
+            <option value="">Not specified</option>
+            <option>8-pin</option><option>21-pin MTC</option>
+            <option>PluX22</option><option>Next18</option>
+          </select>
+        </div>
+        <div class="field hidden" id="addressField">
+          <label for="dccAddress">DCC address</label>
+          <input id="dccAddress" inputmode="numeric" type="number" min="1" max="9999" placeholder="e.g. 37025">
+        </div>
+        <div class="field">
+          <label for="coupling">Coupling type</label>
+          <select id="coupling">
+            <option>Not specified</option><option>Tension lock</option>
+            <option>NEM pocket</option><option>Kadee</option>
+            <option>Screw/3-link</option><option>Fixed bar</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="section-title">Condition and packaging</div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="condition">Condition</label>
+          <select id="condition">
+            <option>Mint</option><option>Near Mint</option>
+            <option selected>Good</option><option>Fair</option>
+            <option>Spares/Repair</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="boxed">Boxed status</label>
+          <select id="boxed">
+            <option>Original box</option><option>Replacement box</option>
+            <option>Unboxed</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="section-title">Purchase and valuation</div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="purchasePrice">Purchase price (£)</label>
+          <input id="purchasePrice" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00">
+        </div>
+        <div class="field">
+          <label for="estimatedValue">Estimated value (£)</label>
+          <input id="estimatedValue" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00">
+        </div>
+        <div class="field">
+          <label for="purchaseDate">Purchase date</label>
+          <input id="purchaseDate" type="date">
+        </div>
+        <div class="field">
+          <label for="boughtFrom">Bought from</label>
+          <input id="boughtFrom" placeholder="Shop / seller">
+        </div>
+        <div class="field full">
+          <label for="storage">Storage location</label>
+          <input id="storage" placeholder="e.g. Cabinet A, Shelf 2">
+        </div>
+      </div>
+
+      <div class="section-title">Notes and photograph</div>
+      <div class="field">
+        <label for="notes">Notes</label>
+        <textarea id="notes" placeholder="Weathering, decoder brand, sound project, maintenance, missing parts..."></textarea>
+      </div>
+      <div class="field">
+        <label>Model photograph</label>
+        <div class="photo-buttons">
+          <button type="button" class="secondary" id="cameraButton">📷 Take photo</button>
+          <button type="button" class="secondary" id="galleryButton">🖼 Gallery</button>
+          <button type="button" class="danger" id="removePhoto">Remove</button>
+        </div>
+        <input type="file" id="cameraInput" accept="image/*" capture="environment" hidden>
+        <input type="file" id="galleryInput" accept="image/*" hidden>
+        <img id="photoPreview" class="photo-preview hidden" alt="Model photograph preview">
+        <div id="photoStatus" class="notice"></div>
+      </div>
+      <div class="form-buttons">
+        <button type="button" class="secondary" id="cancelForm">Cancel</button>
+        <button type="submit">Save model</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="statsPage" class="hidden">
+    <h2>Statistics & Backup</h2>
+    <div class="panel">
+      <h3>Collection overview</h3>
+      <div id="statsContent"></div>
+    </div>
+    <div class="panel">
+      <h3>Backup and restore</h3>
+      <p class="notice">JSON backups can include your compressed photographs. Keep a copy somewhere safe, such as Google Drive.</p>
+      <div class="field">
+        <label for="backupPhotos">Include photographs in JSON backup</label>
+        <select id="backupPhotos">
+          <option value="yes">Yes – include photographs</option>
+          <option value="no">No – data only</option>
+        </select>
+      </div>
+      <button id="exportJson" style="width:100%;margin-bottom:9px">Export JSON backup</button>
+      <button id="exportCsv" class="secondary" style="width:100%;margin-bottom:9px">Export CSV insurance list</button>
+      <label for="importFile">Import JSON backup</label>
+      <input type="file" id="importFile" accept=".json,application/json">
+      <div class="field" style="margin-top:12px">
+        <label for="importMode">Import method</label>
+        <select id="importMode">
+          <option value="merge">Merge with existing collection</option>
+          <option value="replace">Replace entire collection</option>
+        </select>
+      </div>
+      <button id="importButton" class="secondary" style="width:100%">Import selected JSON</button>
+    </div>
+    <div class="panel">
+      <h3>Sample collection</h3>
+      <p class="notice">Three demonstration models are added on first launch. Remove these without affecting your other models.</p>
+      <button id="clearSamples" class="secondary" style="width:100%">Clear sample models</button>
+    </div>
+    <div class="panel">
+      <h3>Data storage</h3>
+      <div id="storageInfo" class="notice">Checking IndexedDB...</div>
+      <button id="installButton" class="secondary hidden" style="width:100%;margin-top:12px">Install app</button>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom-nav">
+  <button class="active" data-page="collectionPage">
+    <span class="symbol">🚂</span>Collection
+  </button>
+  <button data-page="formPage">
+    <span class="symbol">＋</span>Add
+  </button>
+  <button data-page="statsPage">
+    <span class="symbol">▤</span>Stats / Backup
+  </button>
+</nav>
+
+<dialog id="filterDialog">
+  <h2>Filter collection</h2>
+  <div class="filter-grid">
+    <div class="field"><label for="filterCategory">Category</label>
+      <select id="filterCategory"><option value="">All categories</option>
+        <option>Locomotive</option><option>Coach</option><option>Wagon</option>
+        <option>Multiple Unit</option><option>Departmental</option></select>
+    </div>
+    <div class="field"><label for="filterManufacturer">Manufacturer</label>
+      <select id="filterManufacturer"><option value="">All manufacturers</option>
+        <option>Hornby</option><option>Bachmann</option><option>Accurascale</option>
+        <option>Dapol</option><option>Heljan</option><option>Rapido</option>
+        <option>Cavalex</option><option>Revolution</option><option>Hattons</option><option>Other</option></select>
+    </div>
+    <div class="field"><label for="filterEra">UK era</label>
+      <select id="filterEra"><option value="">All eras</option>
+        <option value="1">Era 1</option><option value="2">Era 2</option>
+        <option value="3">Era 3</option><option value="4">Era 4</option>
+        <option value="5">Era 5</option><option value="6">Era 6</option>
+        <option value="7">Era 7</option><option value="8">Era 8</option>
+        <option value="9">Era 9</option><option value="10">Era 10</option>
+        <option value="11">Era 11</option></select>
+    </div>
+    <div class="field"><label for="filterDcc">DCC status</label>
+      <select id="filterDcc"><option value="">All DCC statuses</option>
+        <option>DC</option><option>DCC Ready</option>
+        <option>DCC Fitted</option><option>DCC Sound</option></select>
+    </div>
+    <div class="field full"><label for="filterBoxed">Boxed status</label>
+      <select id="filterBoxed"><option value="">All packaging</option>
+        <option>Original box</option><option>Replacement box</option>
+        <option>Unboxed</option></select>
+    </div>
+  </div>
+  <div class="dialog-actions">
+    <button class="secondary" id="clearFilters">Clear filters</button>
+    <button id="applyFilters">Apply filters</button>
+  </div>
+  <button class="secondary" id="closeFilters" style="width:100%;margin-top:9px">Close</button>
+</dialog>
+
+<dialog id="photoDialog">
+  <button id="closePhoto">✕ Close</button>
+  <img id="fullPhoto" alt="Full-size model photograph">
+</dialog>
+
+<div id="toast" class="toast hidden" role="status"></div>
+
+<script>
+"use strict";
+
+/* ---------------- DATABASE ---------------- */
+
+const DB_NAME = "OOGaugeCollection";
+const DB_VERSION = 1;
+const STORE = "models";
+let db;
+let records = [];
+let editingId = null;
+let currentPhoto = null;
+let currentThumb = null;
+let sortNewest = true;
+let pendingInstall = null;
+let toastTimer;
+
+const $ = id => document.getElementById(id);
+const money = value => new Intl.NumberFormat("en-GB", {
+  style:"currency",currency:"GBP"
+}).format(Number(value)||0);
+
+function toast(message) {
+  $("toast").textContent = message;
+  $("toast").classList.remove("hidden");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>$("toast").classList.add("hidden"),2600);
+}
+
+function openDB() {
+  return new Promise((resolve,reject)=>{
+    const request = indexedDB.open(DB_NAME,DB_VERSION);
+    request.onupgradeneeded = () => {
+      const database = request.result;
+      if (!database.objectStoreNames.contains(STORE)) {
+        const store = database.createObjectStore(STORE,{keyPath:"id"});
+        store.createIndex("category","category");
+        store.createIndex("manufacturer","manufacturer");
+      }
+    };
+    request.onsuccess = () => { db=request.result;resolve(db); };
+    request.onerror = () => reject(request.error);
+  });
+}
+
+function transaction(mode,operation) {
+  return new Promise((resolve,reject)=>{
+    const tx=db.transaction(STORE,mode);
+    const store=tx.objectStore(STORE);
+    let result;
+    try { result=operation(store); }
+    catch(error) { reject(error);return; }
+    tx.oncomplete=()=>resolve(result);
+    tx.onerror=()=>reject(tx.error);
+    tx.onabort=()=>reject(tx.error || new Error("Database transaction aborted"));
+  });
+}
+
+function getAll() {
+  return new Promise((resolve,reject)=>{
+    const request=db.transaction(STORE,"readonly").objectStore(STORE).getAll();
+    request.onsuccess=()=>resolve(request.result);
+    request.onerror=()=>reject(request.error);
+  });
+}
+
+async function saveRecord(record) {
+  await transaction("readwrite",store=>store.put(record));
+  await refresh();
+}
+
+async function deleteRecord(id) {
+  await transaction("readwrite",store=>store.delete(id));
+  await refresh();
+}
+
+async function clearDatabase() {
+  await transaction("readwrite",store=>store.clear());
+  await refresh();
+}
+
+/* ---------------- SAMPLE DATA ---------------- */
+
+const samples = [
+ {
+ id:"sample-001",sample:true,category:"Locomotive",
+ manufacturer:"Hornby",catalogue:"R3001",classType:"A4",
+ runningNumber:"4468",modelName:"Mallard",livery:"LNER Garter Blue",
+ era:"3",dccStatus:"DCC Ready",socket:"8-pin",dccAddress:"",
+ coupling:"Tension lock",condition:"Near Mint",boxed:"Original box",
+ purchasePrice:125,estimatedValue:145,purchaseDate:"2025-05-12",
+ boughtFrom:"Model railway shop",storage:"Cabinet A",
+ notes:"Classic LNER streamlined Pacific.",photo:null,thumb:null,
+ createdAt:"2025-05-12T10:00:00Z"
+ },
+ {
+ id:"sample-002",sample:true,category:"Locomotive",
+ manufacturer:"Bachmann",catalogue:"32-500",classType:"Class 37",
+ runningNumber:"37025",modelName:"Inverness TMD",livery:"BR Blue",
+ era:"7",dccStatus:"DCC Sound",socket:"21-pin MTC",dccAddress:"37",
+ coupling:"NEM pocket",condition:"Good",boxed:"Original box",
+ purchasePrice:185,estimatedValue:210,purchaseDate:"2025-07-20",
+ boughtFrom:"Online retailer",storage:"Cabinet B",
+ notes:"Example sound-fitted diesel locomotive.",photo:null,thumb:null,
+ createdAt:"2025-07-20T10:00:00Z"
+ },
+ {
+ id:"sample-003",sample:true,category:"Wagon",
+ manufacturer:"Dapol",catalogue:"4F-071-012",classType:"16t Mineral",
+ runningNumber:"B 875432",modelName:"",livery:"BR Grey",
+ era:"5",dccStatus:"DC",socket:"",dccAddress:"",
+ coupling:"NEM pocket",condition:"Mint",boxed:"Original box",
+ purchasePrice:19.95,estimatedValue:25,purchaseDate:"2025-09-10",
+ boughtFrom:"Model shop",storage:"Stock box 4",
+ notes:"Demonstration mineral wagon.",photo:null,thumb:null,
+ createdAt:"2025-09-10T10:00:00Z"
+ }
+];
+
+async function seedSamples() {
+  const existing=await getAll();
+  if (!existing.length) {
+    await transaction("readwrite",store=>{
+      samples.forEach(item=>store.put(item));
+    });
+  }
+}
+
+/* ---------------- PHOTOGRAPH PROCESSING ---------------- */
+
+async function processPhoto(file) {
+  if (!file || !file.type.startsWith("image/")) {
+    throw new Error("Please select an image.");
+  }
+
+  const bitmap=await createImageBitmap(file);
+  const scale=Math.min(1,1200/bitmap.width);
+  const width=Math.round(bitmap.width*scale);
+  const height=Math.round(bitmap.height*scale);
+
+  function canvasBlob(w,h,quality) {
+    return new Promise((resolve,reject)=>{
+      const canvas=document.createElement("canvas");
+      canvas.width=w;canvas.height=h;
+      const ctx=canvas.getContext("2d");
+      ctx.fillStyle="#ffffff";
+      ctx.fillRect(0,0,w,h);
+      ctx.drawImage(bitmap,0,0,w,h);
+      canvas.toBlob(blob=>{
+        if(blob) resolve(blob);
+        else reject(new Error("Photo compression failed"));
+      },"image/jpeg",quality);
+    });
+  }
+
+  const full=await canvasBlob(width,height,.8);
+  const thumbScale=Math.min(1,240/Math.max(width,height));
+  const thumb=await canvasBlob(
+    Math.max(1,Math.round(width*thumbScale)),
+    Math.max(1,Math.round(height*thumbScale)),.72
+  );
+  bitmap.close();
+
+  return {photo:full,thumb};
+}
+
+async function loadPhoto(file) {
+  try {
+    const result=await processPhoto(file);
+    currentPhoto=result.photo;
+    currentThumb=result.thumb;
+    showPreview();
+    $("photoStatus").textContent="Photo compressed and ready to save.";
+  } catch(error) {
+    toast(error.message || "Unable to process photo.");
+  }
+}
+
+function showPreview() {
+  if (!currentPhoto) {
+    $("photoPreview").classList.add("hidden");
+    return;
+  }
+  $("photoPreview").src=URL.createObjectURL(currentPhoto);
+  $("photoPreview").classList.remove("hidden");
+}
+
+function clearPhoto() {
+  currentPhoto=null;
+  currentThumb=null;
+  $("photoPreview").removeAttribute("src");
+  $("photoPreview").classList.add("hidden");
+  $("photoStatus").textContent="No photograph selected.";
+}
+
+$("cameraButton").onclick=()=>$("cameraInput").click();
+$("galleryButton").onclick=()=>$("galleryInput").click();
+$("cameraInput").onchange=e=>loadPhoto(e.target.files[0]);
+$("galleryInput").onchange=e=>loadPhoto(e.target.files[0]);
+$("removePhoto").onclick=clearPhoto;
+
+/* ---------------- NAVIGATION ---------------- */
+
+function showPage(page) {
+  ["collectionPage","formPage","statsPage"].forEach(id=>{
+    $(id).classList.toggle("hidden",id!==page);
+  });
+  document.querySelectorAll(".bottom-nav button").forEach(button=>{
+    button.classList.toggle("active",button.dataset.page===page);
+  });
+  $("searchArea").classList.toggle("hidden",page!=="collectionPage");
+  if(page==="statsPage") updateStats();
+  window.scrollTo(0,0);
+}
+
+document.querySelectorAll(".bottom-nav button").forEach(button=>{
+  button.onclick=()=>{
+    const page=button.dataset.page;
+    if(page==="formPage") openForm();
+    else showPage(page);
+  };
+});
+
+$("addTop").onclick=()=>openForm();
+$("cancelForm").onclick=()=>showPage("collectionPage");
+
+/* ---------------- FORM ---------------- */
+
+const fieldIds=[
+ "category","manufacturer","catalogue","classType","runningNumber",
+ "modelName","livery","era","dccStatus","socket","dccAddress",
+ "coupling","condition","boxed","purchasePrice","estimatedValue",
+ "purchaseDate","boughtFrom","storage","notes"
+];
+
+function updateDccFields() {
+  const status=$("dccStatus").value;
+  $("addressField").classList.toggle(
+    "hidden",!["DCC Fitted","DCC Sound"].includes(status)
+  );
+  $("socketField").classList.toggle("hidden",status==="DC");
+}
+
+$("dccStatus").onchange=updateDccFields;
+
+function resetForm() {
+  $("modelForm").reset();
+  editingId=null;
+  currentPhoto=null;
+  currentThumb=null;
+  $("formTitle").textContent="Add model";
+  $("photoStatus").textContent="";
+  showPreview();
+  updateDccFields();
+}
+
+function openForm(record=null) {
+  resetForm();
+  if(record) {
+    editingId=record.id;
+    fieldIds.forEach(id=>{
+      const property={
+        classType:"classType"
+      }[id]||id;
+      if(record[property]!==undefined && $(id)) {
+        $(id).value=record[property] ?? "";
+      }
+    });
+    currentPhoto=record.photo||null;
+    currentThumb=record.thumb||null;
+    $("formTitle").textContent="Edit model";
+    if(currentPhoto) showPreview();
+  }
+  showPage("formPage");
+  updateDccFields();
+}
+
+function getFormData() {
+  const data={};
+  fieldIds.forEach(id=>data[id]=$(id).value);
+  data.purchasePrice=Math.max(0,Number(data.purchasePrice)||0);
+  data.estimatedValue=Math.max(0,Number(data.estimatedValue)||0);
+  data.era=data.era?Number(data.era):"";
+  data.dccAddress=data.dccAddress.trim();
+  data.photo=currentPhoto;
+  data.thumb=currentThumb;
+  return data;
+}
+
+$("modelForm").onsubmit=async e=>{
+  e.preventDefault();
+  const previous=editingId?records.find(r=>r.id===editingId):null;
+  const data=getFormData();
+  const record={
+    ...previous,...data,
+    id:editingId||crypto.randomUUID(),
+    sample:false,
+    createdAt:previous?.createdAt||new Date().toISOString(),
+    updatedAt:new Date().toISOString()
+  };
+  try {
+    await saveRecord(record);
+    toast(editingId?"Model updated":"Model added to collection");
+    resetForm();
+    showPage("collectionPage");
+  } catch(error) {
+    toast("Could not save model: "+error.message);
+  }
+};
+
+/* ---------------- DUPLICATE ---------------- */
+
+async function duplicateRecord(id) {
+  const source=records.find(r=>r.id===id);
+  if(!source) return;
+  resetForm();
+
+  const shared=[
+    "category","manufacturer","classType","livery","era",
+    "dccStatus","socket","coupling","condition","boxed","storage"
+  ];
+  shared.forEach(field=>{
+    if($(field)) $(field).value=source[field]??"";
+  });
+  updateDccFields();
+  $("formTitle").textContent="Duplicate model";
+  toast("Shared details copied. Enter the new running number.");
+  showPage("formPage");
+}
+
+/* ---------------- COLLECTION DISPLAY ---------------- */
+
+function escapeHTML(value) {
+  return String(value??"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+}
+
+function filteredRecords() {
+  const query=$("search").value.trim().toLowerCase();
+  const filters={
+    category:$("filterCategory").value,
+    manufacturer:$("filterManufacturer").value,
+    era:$("filterEra").value,
+    dccStatus:$("filterDcc").value,
+    boxed:$("filterBoxed").value
+  };
+
+  return records.filter(r=>{
+    const searchable=[
+      r.runningNumber,r.modelName,r.classType,r.catalogue,r.notes
+    ].join(" ").toLowerCase();
+
+    return (!query||searchable.includes(query)) &&
+      (!filters.category||r.category===filters.category) &&
+      (!filters.manufacturer||r.manufacturer===filters.manufacturer) &&
+      (!filters.era||String(r.era)===filters.era) &&
+      (!filters.dccStatus||r.dccStatus===filters.dccStatus) &&
+      (!filters.boxed||r.boxed===filters.boxed);
+  }).sort((a,b)=>{
+    const dateA=new Date(a.createdAt||0).getTime();
+    const dateB=new Date(b.createdAt||0).getTime();
+    return sortNewest?dateB-dateA:dateA-dateB;
+  });
+}
+
+function updateSummary(list) {
+  const loco=list.filter(r=>r.category==="Locomotive").length;
+  const stock=list.length-loco;
+  $("sumLoco").textContent=loco;
+  $("sumStock").textContent=stock;
+  $("sumSpend").textContent=money(list.reduce((s,r)=>s+(Number(r.purchasePrice)||0),0));
+  $("sumValue").textContent=money(list.reduce((s,r)=>s+(Number(r.estimatedValue)||0),0));
+}
+
+function renderList() {
+  const list=filteredRecords();
+  updateSummary(list);
+  $("collectionCount").textContent=
+    `Showing ${list.length} of ${records.length} models`;
+
+  if(!list.length) {
+    $("modelList").innerHTML='<div class="empty">🚂<h3>No models found</h3><p>Try changing your search or filters, or add a model.</p></div>';
+    return;
+  }
+
+  $("modelList").innerHTML=list.map(r=>{
+    const image=r.thumb?
+      `<img class="thumb" data-photo="${escapeHTML(r.id)}" alt="Model photo" src="${URL.createObjectURL(r.thumb)}">`:
+      `<div class="no-photo">🚂</div>`;
+
+    const title=[r.runningNumber,r.modelName].filter(Boolean).join(" · ") ||
+      r.catalogue || r.classType;
+
+    return `<article class="model-card">
+      <div>${image}</div>
+      <div>
+        <div class="model-name">${escapeHTML(title)}</div>
+        <div class="model-sub">${escapeHTML(r.manufacturer)} · ${escapeHTML(r.classType)}</div>
+        <div class="model-sub">${escapeHTML(r.livery||"No livery specified")} · ${escapeHTML(r.category)}</div>
+        <div class="model-tags">
+          <span class="tag">${escapeHTML(r.dccStatus)}</span>
+          <span class="tag">${r.era?"Era "+r.era:"Era unknown"}</span>
+          <span class="tag">${escapeHTML(r.condition)}</span>
+        </div>
+        <div class="model-bottom">
+          <strong>${money(r.estimatedValue)}</strong>
+          <div class="actions">
+            <button class="small secondary" data-action="edit" data-id="${escapeHTML(r.id)}">Edit</button>
+            <button class="small secondary" data-action="duplicate" data-id="${escapeHTML(r.id)}">Copy</button>
+            <button class="small danger" data-action="delete" data-id="${escapeHTML(r.id)}">×</button>
+          </div>
+        </div>
+      </div>
+    </article>`;
+  }).join("");
+
+  document.querySelectorAll("[data-action]").forEach(button=>{
+    button.onclick=async()=>{
+      const {action,id}=button.dataset;
+      const record=records.find(r=>r.id===id);
+      if(action==="edit") openForm(record);
+      if(action==="duplicate") duplicateRecord(id);
+      if(action==="delete" && confirm("Delete this model from your collection?")) {
+        await deleteRecord(id);
+        toast("Model deleted");
+      }
+    };
+  });
+
+  document.querySelectorAll("[data-photo]").forEach(img=>{
+    img.onclick=()=>{
+      const record=records.find(r=>r.id===img.dataset.photo);
+      if(!record?.photo) return;
+      $("fullPhoto").src=URL.createObjectURL(record.photo);
+      $("photoDialog").showModal();
+    };
+  });
+}
+
+$("search").oninput=renderList;
+$("sortButton").onclick=()=>{
+  sortNewest=!sortNewest;
+  $("sortButton").textContent=sortNewest?"Sort: Newest":"Sort: Oldest";
+  renderList();
+};
+
+/* ---------------- FILTERS ---------------- */
+
+$("filterButton").onclick=()=>$("filterDialog").showModal();
+$("closeFilters").onclick=()=>$("filterDialog").close();
+$("applyFilters").onclick=()=>{
+  $("filterDialog").close();
+  renderList();
+};
+$("clearFilters").onclick=()=>{
+  ["filterCategory","filterManufacturer","filterEra","filterDcc","filterBoxed"]
+    .forEach(id=>$(id).value="");
+  renderList();
+};
+
+/* ---------------- FULL SCREEN PHOTOS ---------------- */
+
+$("closePhoto").onclick=()=>{
+  $("photoDialog").close();
+  $("fullPhoto").removeAttribute("src");
+};
+$("photoDialog").addEventListener("click",e=>{
+  if(e.target===$("photoDialog")) $("closePhoto").click();
+});
+
+/* ---------------- STATISTICS ---------------- */
+
+function updateStats() {
+  const total=records.length;
+  const sum=field=>records.reduce((s,r)=>s+(Number(r[field])||0),0);
+  const categories=["Locomotive","Coach","Wagon","Multiple Unit","Departmental"];
+  const dcc=["DC","DCC Ready","DCC Fitted","DCC Sound"];
+
+  let html=`
+    <div class="stat-line"><span>Total models</span><strong>${total}</strong></div>
+    <div class="stat-line"><span>Total purchase spend</span><strong>${money(sum("purchasePrice"))}</strong></div>
+    <div class="stat-line"><span>Total estimated value</span><strong>${money(sum("estimatedValue"))}</strong></div>
+    <div class="stat-line"><span>Estimated difference</span><strong>${money(sum("estimatedValue")-sum("purchasePrice"))}</strong></div>
+  `;
+
+  categories.forEach(category=>{
+    html+=`<div class="stat-line"><span>${category}</span><strong>${records.filter(r=>r.category===category).length}</strong></div>`;
+  });
+  html+='<h3 style="margin-top:18px">DCC breakdown</h3>';
+  dcc.forEach(status=>{
+    html+=`<div class="stat-line"><span>${status}</span><strong>${records.filter(r=>r.dccStatus===status).length}</strong></div>`;
+  });
+
+  const fitted=records.filter(r=>["DCC Fitted","DCC Sound"].includes(r.dccStatus));
+  html+=`<div class="stat-line"><span>DCC addresses recorded</span><strong>${fitted.filter(r=>r.dccAddress).length}</strong></div>`;
+
+  $("statsContent").innerHTML=html;
+  $("storageInfo").textContent=
+    `IndexedDB database: ${DB_NAME}. Records: ${total}. Photographs are stored as compressed JPEG blobs in the database.`;
+}
+
+/* ---------------- JSON EXPORT ---------------- */
+
+function blobToBase64(blob) {
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=()=>resolve(reader.result.split(",")[1]);
+    reader.onerror=()=>reject(reader.error);
+    reader.readAsDataURL(blob);
+  });
+}
+
+function base64ToBlob(value,type="image/jpeg") {
+  const binary=atob(value);
+  const bytes=new Uint8Array(binary.length);
+  for(let i=0;i<binary.length;i++) bytes[i]=binary.charCodeAt(i);
+  return new Blob([bytes],{type});
+}
+
+async function exportJSON() {
+  const includePhotos=$("backupPhotos").value==="yes";
+  const output=[];
+
+  for(const record of records) {
+    const item={...record};
+    if(includePhotos && record.photo) {
+      item.photoBase64=await blobToBase64(record.photo);
+      item.thumbBase64=record.thumb?await blobToBase64(record.thumb):null;
+    }
+    delete item.photo;
+    delete item.thumb;
+    output.push(item);
+  }
+
+  const backup={
+    app:"OO Gauge Collection",
+    version:1,
+    exportedAt:new Date().toISOString(),
+    photosIncluded:includePhotos,
+    records:output
+  };
+  const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"});
+  await shareOrDownload(blob,`oo-gauge-backup-${dateStamp()}.json`);
+}
+
+function dateStamp() {
+  return new Date().toISOString().slice(0,10);
+}
+
+async function shareOrDownload(blob,filename) {
+  const file=new File([blob],filename,{type:blob.type});
+  if(navigator.share && navigator.canShare?.({files:[file]})) {
+    try {
+      await navigator.share({files:[file],title:"OO Gauge Collection backup"});
+      toast("Share sheet opened");
+      return;
+    } catch(error) {
+      if(error.name==="AbortError") return;
+    }
+  }
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;a.download=filename;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+  toast("File downloaded");
+}
+
+$("exportJson").onclick=async()=>{
+  try { await exportJSON(); }
+  catch(error) { toast("Export failed: "+error.message); }
+};
+
+/* ---------------- CSV EXPORT ---------------- */
+
+const csvColumns=[
+ ["Category","category"],["Manufacturer","manufacturer"],
+ ["Catalogue number","catalogue"],["Class / type","classType"],
+ ["Running number","runningNumber"],["Name","modelName"],
+ ["Livery","livery"],["Era","era"],["DCC status","dccStatus"],
+ ["Socket","socket"],["DCC address","dccAddress"],
+ ["Coupling","coupling"],["Condition","condition"],["Boxed","boxed"],
+ ["Purchase price","purchasePrice"],["Estimated value","estimatedValue"],
+ ["Purchase date","purchaseDate"],["Bought from","boughtFrom"],
+ ["Storage","storage"],["Notes","notes"]
+];
+
+function csvEscape(value) {
+  return '"'+String(value??"").replace(/"/g,'""')+'"';
+}
+
+$("exportCsv").onclick=()=>{
+  const rows=[
+    csvColumns.map(c=>csvEscape(c[0])).join(","),
+    ...records.map(record=>csvColumns.map(c=>{
+      const value=record[c[1]];
+      return csvEscape(c[1].includes("Price")||c[1].includes("Value")?
+        Number(value||0).toFixed(2):value);
+    }).join(","))
+  ];
+  const blob=new Blob(["\uFEFF"+rows.join("\r\n")],{
+    type:"text/csv;charset=utf-8"
+  });
+  shareOrDownload(blob,`oo-gauge-insurance-${dateStamp()}.csv`);
+};
+
+/* ---------------- JSON IMPORT ---------------- */
+
+$("importButton").onclick=async()=>{
+  const file=$("importFile").files[0];
+  if(!file) {toast("Choose a JSON backup first.");return;}
+  if(!confirm("Import this backup?")) return;
+
+  try {
+    const backup=JSON.parse(await file.text());
+    if(!Array.isArray(backup.records)) throw new Error("Invalid backup format.");
+
+    const imported=[];
+    for(const item of backup.records) {
+      const record={...item};
+      if(record.photoBase64) record.photo=base64ToBlob(record.photoBase64);
+      else record.photo=null;
+      if(record.thumbBase64) record.thumb=base64ToBlob(record.thumbBase64);
+      else record.thumb=null;
+      delete record.photoBase64;
+      delete record.thumbBase64;
+      record.sample=false;
+      record.id=record.id||crypto.randomUUID();
+      imported.push(record);
+    }
+
+    if($("importMode").value==="replace") {
+      await clearDatabase();
+    }
+
+    await transaction("readwrite",store=>{
+      imported.forEach(record=>store.put(record));
+    });
+
+    await refresh();
+    $("importFile").value="";
+    toast(`${imported.length} models imported successfully.`);
+  } catch(error) {
+    toast("Import failed: "+error.message);
+  }
+};
+
+/* ---------------- SAMPLE CLEARANCE ---------------- */
+
+$("clearSamples").onclick=async()=>{
+  if(!confirm("Remove all three demonstration models? Your own models will remain.")) return;
+  const sampleIds=records.filter(r=>r.sample).map(r=>r.id);
+  await transaction("readwrite",store=>{
+    sampleIds.forEach(id=>store.delete(id));
+  });
+  await refresh();
+  toast("Sample models cleared");
+};
+
+/* ---------------- REFRESH ---------------- */
+
+async function refresh() {
+  records=await getAll();
+  renderList();
+  updateStats();
+}
+
+/* ---------------- INSTALLATION ---------------- */
+
+window.addEventListener("beforeinstallprompt",event=>{
+  event.preventDefault();
+  pendingInstall=event;
+  $("installButton").classList.remove("hidden");
+});
+
+$("installButton").onclick=async()=>{
+  if(!pendingInstall) return;
+  pendingInstall.prompt();
+  await pendingInstall.userChoice;
+  pendingInstall=null;
+  $("installButton").classList.add("hidden");
+};
+
+if("serviceWorker" in navigator && location.protocol!=="file:") {
+  window.addEventListener("load",()=>{
+    navigator.serviceWorker.register("./sw.js")
+      .then(()=>console.log("Offline service worker registered"))
+      .catch(error=>console.error("Service worker:",error));
+  });
+}
+
+/* ---------------- START ---------------- */
+
+async function start() {
+  try {
+    await openDB();
+    await seedSamples();
+    await refresh();
+    updateDccFields();
+  } catch(error) {
+    alert("Unable to open your collection database: "+error.message);
+  }
+}
+
+start();
+</script>
+</body>
+</html>
