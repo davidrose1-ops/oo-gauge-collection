@@ -1,0 +1,26 @@
+
+{
+  "id": "./",
+  "name": "OO Gauge Collection",
+  "short_name": "OO Collection",
+  "description": "Offline catalogue for UK OO gauge model railway collections",
+  "lang": "en-GB",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#101c2b",
+  "theme_color": "#101c2b",
+  "categories": [
+    "utilities",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
